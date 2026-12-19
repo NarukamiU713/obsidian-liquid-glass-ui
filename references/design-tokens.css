@@ -1,0 +1,333 @@
+/* ==========================================================================
+ * Obsidian Liquid Glass UI — Production Design Tokens & Base Components
+ * Aesthetic: QuotaView Pure-Black Monochrome + macOS 26+ Liquid Glass Optics
+ * Framework-agnostic starter stylesheet (Vanilla / React / Vue / Next.js)
+ * ========================================================================== */
+
+:root {
+  /* 1. Monochrome Obsidian Palette */
+  --qv-bg: #000000;
+  --qv-panel: #090a0d;
+  --qv-panel-elev: #0e1014;
+  --qv-surface: rgba(255, 255, 255, 0.028);
+  --qv-surface-2: rgba(255, 255, 255, 0.05);
+  --qv-surface-hover: rgba(255, 255, 255, 0.08);
+  --qv-surface-active: rgba(255, 255, 255, 0.12);
+  --qv-input: rgba(255, 255, 255, 0.04);
+
+  /* 2. Hairlines & Fresnel Specular Rims */
+  --qv-hairline: rgba(255, 255, 255, 0.065);
+  --qv-border: rgba(255, 255, 255, 0.11);
+  --qv-border-strong: rgba(255, 255, 255, 0.18);
+  --qv-specular: rgba(255, 255, 255, 0.24);
+
+  /* 3. High-Contrast Ink Hierarchy */
+  --qv-ink-1: #f7f8f8;
+  --qv-ink-2: #d0d6e0;
+  --qv-ink-3: #8a8f98;
+  --qv-ink-4: #6b707a;
+
+  /* 4. Primary CTA (Luminous Crisp White) */
+  --qv-cta-bg: #f5f5f7;
+  --qv-cta-hover: #ffffff;
+  --qv-cta-ink: #0b0c12;
+
+  /* 5. Single Technical Accent + Flat 6px Semantic Indicators */
+  --qv-accent: #93c5fd;
+  --qv-accent-soft: rgba(147, 197, 253, 0.14);
+  --qv-accent-border: rgba(147, 197, 253, 0.45);
+  --qv-green: #4ade80;
+  --qv-amber: #eab308;
+  --qv-red: #f87171;
+
+  /* 6. Concentric Radii & Motion */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 15px;
+  --r-xl: 18px;
+  --r-2xl: 22px;
+  --r-full: 9999px;
+  --ease-qv: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 7. Precision Typography */
+  --sans: "Figtree Variable", "Figtree", -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ---------- Pure Black Base + Subtle Monochrome Refraction Sheen ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 72% 38% at 50% -8%, rgba(255, 255, 255, 0.055), transparent 62%),
+    radial-gradient(ellipse 48% 34% at 85% 4%, rgba(147, 197, 253, 0.045), transparent 58%);
+  background-attachment: fixed;
+  color: var(--qv-ink-1);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mono, code { font-family: var(--mono); font-size: 12.5px; }
+.num { font-variant-numeric: tabular-nums; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.26); }
+
+/* ---------- Liquid Glass Surface Materials (Outer Shells Only) ---------- */
+.lg-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(180deg, rgba(22, 24, 30, 0.68) 0%, rgba(10, 11, 15, 0.60) 100%);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.06),
+    0 8px 28px rgba(0, 0, 0, 0.48);
+}
+
+.lg-hud {
+  background: linear-gradient(180deg, rgba(28, 30, 38, 0.56) 0%, rgba(12, 13, 17, 0.48) 100%);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.08),
+    0 16px 42px rgba(0, 0, 0, 0.60);
+  color: var(--qv-ink-1);
+}
+
+.lg-panel {
+  background: linear-gradient(180deg, rgba(20, 22, 27, 0.60) 0%, rgba(10, 11, 15, 0.56) 100%);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 32px rgba(0, 0, 0, 0.46);
+}
+
+.lg-drawer {
+  background: linear-gradient(180deg, rgba(22, 24, 30, 0.68) 0%, rgba(10, 11, 15, 0.62) 100%);
+  backdrop-filter: blur(30px) saturate(185%);
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.06),
+    0 20px 54px rgba(0, 0, 0, 0.66);
+}
+
+/* ---------- 2-Tier Liquid Glass Button System ---------- */
+.lg-btn {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 2px 10px rgba(0, 0, 0, 0.30);
+  color: #e6ebf2;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+.lg-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+  transform: scale(1.01);
+}
+.lg-btn:active:not(:disabled) { transform: scale(0.985); }
+.lg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.lg-btn-sm { height: 28px; padding: 0 10px; border-radius: 8px; font-size: 12px; }
+
+.lg-btn-primary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(238, 240, 245, 0.90) 100%);
+  border-color: rgba(255, 255, 255, 0.96);
+  color: var(--qv-cta-ink);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 18px rgba(255, 255, 255, 0.14);
+}
+.lg-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, rgba(246, 248, 252, 0.96) 100%);
+  border-color: #ffffff;
+  color: #000000;
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 22px rgba(255, 255, 255, 0.22);
+}
+
+.lg-btn-danger {
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.26);
+  color: #fca5a5;
+}
+.lg-btn-danger:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.42);
+  color: #fecaca;
+}
+
+/* ---------- Segmented Switch ---------- */
+.lg-seg {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+.lg-seg-btn {
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--qv-ink-3);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lg-seg-btn:hover { color: var(--qv-ink-1); }
+.lg-seg-btn.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(238, 240, 245, 0.90));
+  color: var(--qv-cta-ink);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 10px rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Flat 6px Semantic Status Indicator ---------- */
+.lg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--qv-ink-2);
+}
+.lg-status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: #525866; }
+.lg-status.ok .lg-status-dot { background: var(--qv-green); }
+.lg-status.active .lg-status-dot { background: var(--qv-accent); }
+.lg-status.warn .lg-status-dot { background: var(--qv-amber); }
+.lg-status.err .lg-status-dot { background: var(--qv-red); }
+
+/* ---------- Hairline Key-Value Spec Table (Inside Drawers/Cards) ---------- */
+.lg-kv-table { display: flex; flex-direction: column; }
+.lg-kv-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.lg-kv-row:first-child { border-top: 0; padding-top: 0; }
+.lg-kv-key { color: var(--qv-ink-3); font-weight: 500; }
+.lg-kv-val { color: var(--qv-ink-1); word-break: break-word; }
+
+/* ---------- Dark Monochrome Data Table (Zero White-Flash Hover) ---------- */
+.lg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: transparent;
+}
+.lg-table thead tr,
+.lg-table thead tr:hover { background: transparent; }
+.lg-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+  background: rgba(13, 15, 20, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--qv-ink-3);
+  font-size: 12.5px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--qv-border);
+}
+.lg-table tbody tr {
+  background: transparent;
+  transition: background 0.14s ease;
+}
+.lg-table td {
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--qv-ink-2);
+  border-bottom: 1px solid var(--qv-hairline);
+  vertical-align: top;
+  transition: color 0.14s ease;
+}
+.lg-table tbody tr:hover { background: rgba(255, 255, 255, 0.055); }
+.lg-table tbody tr:hover td { background: transparent; color: var(--qv-ink-1); }
+.lg-table tbody tr:has(.empty):hover { background: transparent; }
+
+/* ---------- Inputs & Accessibility Fallbacks ---------- */
+.lg-input, .lg-select {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--qv-input);
+  border: 1px solid var(--qv-border);
+  color: var(--qv-ink-1);
+  font: inherit;
+  font-size: 13px;
+}
+.lg-input::placeholder { color: var(--qv-ink-4); }
+.lg-select option { background: #0b0c10; color: var(--qv-ink-1); }
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(147, 197, 253, 0.72);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lg-header, .lg-hud, .lg-panel, .lg-drawer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #0a0b0e !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --qv-border: rgba(255, 255, 255, 0.24);
+    --qv-hairline: rgba(255, 255, 255, 0.16);
+    --qv-ink-3: #b0b6c2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
